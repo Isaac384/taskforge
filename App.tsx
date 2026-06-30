@@ -1,20 +1,19 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect } from "react";
+import { PaperProvider } from "react-native-paper";
+
+import AppNavigator from "./src/navigation/AppNavigator";
+import { initializeDatabase } from "./src/database/database";
+
+import { appTheme } from "./src/core/theme/theme";
 
 export default function App() {
+  useEffect(() => {
+    initializeDatabase();
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <PaperProvider theme={appTheme}>
+      <AppNavigator />
+    </PaperProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
